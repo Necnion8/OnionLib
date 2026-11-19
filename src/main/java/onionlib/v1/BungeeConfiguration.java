@@ -1,6 +1,5 @@
 package onionlib.v1;
 
-import com.google.common.base.Charsets;
 import com.google.common.io.ByteStreams;
 import net.md_5.bungee.api.plugin.Plugin;
 import net.md_5.bungee.config.Configuration;
@@ -8,6 +7,7 @@ import net.md_5.bungee.config.ConfigurationProvider;
 import net.md_5.bungee.config.YamlConfiguration;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -70,7 +70,7 @@ public class BungeeConfiguration {
                 generateNewFile(path);
 
             if (Files.exists(path)) {
-                try (InputStreamReader stream = new InputStreamReader(Files.newInputStream(path), Charsets.UTF_8)) {
+                try (InputStreamReader stream = new InputStreamReader(Files.newInputStream(path), StandardCharsets.UTF_8)){
                     config = provider.load(stream);
                 }
             } else {
@@ -93,7 +93,7 @@ public class BungeeConfiguration {
             if (Files.notExists(dataFolder))
                 Files.createDirectory(dataFolder);
 
-            try (OutputStreamWriter stream = new OutputStreamWriter(Files.newOutputStream(path), Charsets.UTF_8)) {
+            try (OutputStreamWriter stream = new OutputStreamWriter(Files.newOutputStream(path), StandardCharsets.UTF_8)) {
                 provider.save(config, stream);
                 return true;
             }
