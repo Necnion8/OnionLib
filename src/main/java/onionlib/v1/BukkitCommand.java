@@ -216,6 +216,7 @@ public class BukkitCommand implements TabExecutor {
      */
     public static Command.AudienceResolver createNativeAudience() {
         try {
+            //noinspection ConstantValue
             if (Audience.class.isAssignableFrom(CommandSender.class))
                 return sender -> (Audience) sender;
         } catch (LinkageError ignored) {
